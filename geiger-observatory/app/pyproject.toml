@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "geiger-observatory"
+version = "0.4.0"
+description = "Geiger counter desktop app for Arduino and RadiationD-v1.1"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+dependencies = ["PySide6-Essentials>=6.6", "pyqtgraph>=0.13", "numpy>=1.22", "pyserial>=3.5"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+geiger-observatory = "geiger.gui:main"
+
+[tool.setuptools]
+packages = ["geiger"]
+
+[tool.setuptools.package-data]
+geiger = ["assets/*.svg"]
